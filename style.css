@@ -1,0 +1,222 @@
+/* Mural Prayagi — Midnight Teal, Watercolor Wash & Gold Foil Theme */
+
+.hero-wash {
+  background-color: #061920;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(28, 114, 131, 0.42), transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.16), transparent 40%),
+    radial-gradient(circle at 75% 85%, rgba(20, 86, 102, 0.38), transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08), transparent 38%);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #D4AF37 0%, #F1D37A 48%, #C59B27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-gold {
+  background: linear-gradient(120deg, #D4AF37 0%, #F1D37A 55%, #C99E2C 100%);
+}
+
+.card-glass {
+  background: linear-gradient(160deg, rgba(10, 37, 48, 0.88), rgba(6, 25, 32, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.filter-btn {
+  color: rgba(248, 245, 236, 0.8);
+  background: rgba(10, 37, 48, 0.6);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: linear-gradient(120deg, #D4AF37, #F1D37A);
+  color: #061920;
+  border-color: #F1D37A;
+  font-weight: 600;
+}
+
+/* Keep before image aligned cleanly at full container width */
+.compare-container #beforeImg {
+  width: 100%;
+  height: 100%;
+}
+/* ============ INFINITE RUNNING BANNER (MARQUEE) ============ */
+.marquee-track {
+  animation: marqueeScroll 42s linear infinite; /* slow, comfortable reading pace */
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:active .marquee-track,
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
+/* ============ HERO FULL-WIDTH SLIDESHOW ============ */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.9s ease, transform 5s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(248, 245, 236, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  transition: all 0.3s ease;
+}
+
+.hero-dot.is-active {
+  width: 24px;
+  background: linear-gradient(120deg, #D4AF37, #F1D37A);
+  border-color: #F1D37A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-dot {
+    transition: none;
+  }
+}
+/* ============ CANVAS / PAPER GRAIN OVERLAY ============ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* sits gently over page, below navbar (z-50) & lightbox (z-60) */
+  pointer-events: none;
+  opacity: 0.045; /* whisper-light painted-canvas feel */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ============ SCROLL REVEAL ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============ TIME-LAPSE REEL CARDS ============ */
+.reel-card {
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.reel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(241, 211, 122, 0.75);
+  box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-card {
+    transition: none;
+  }
+
+  .reel-card:hover {
+    transform: none;
+  }
+}
+
+/* ============ HERO BACKGROUND-TO-FOREGROUND POP IMAGES ============ */
+.hero-pop {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  animation:
+    heroPopIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    heroFloat 7s ease-in-out infinite;
+}
+
+.hero-pop-1 { --tilt: -6deg; animation-delay: 0.15s, 1.15s; }
+.hero-pop-2 { --tilt: 5deg; animation-delay: 0.35s, 1.35s; }
+.hero-pop-3 { --tilt: 6deg; animation-delay: 0.25s, 1.25s; }
+.hero-pop-4 { --tilt: -5deg; animation-delay: 0.45s, 1.45s; }
+
+@keyframes heroPopIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateZ(-200px) scale(0.55) rotate(0deg);
+  }
+  70% {
+    opacity: 0.92;
+    filter: blur(0);
+    transform: translateZ(0) scale(1.04) rotate(var(--tilt));
+  }
+  100% {
+    opacity: 0.85;
+    filter: blur(0);
+    transform: translateZ(0) scale(1) rotate(var(--tilt));
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-10px) rotate(var(--tilt)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pop {
+    opacity: 0.85;
+    filter: none;
+    animation: none;
+    transform: rotate(var(--tilt));
+  }
+}

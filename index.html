@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mural Prayagi Art Studio | Wall Art, Live Painting & BFA Classes in Prayagraj</title>
+  <meta name="description" content="Mural Prayagi Art Studio in Katra, Prayagraj — Commercial wall murals for cafes, gyms & hotels, live painting, all-age art classes, and BFA entrance crash courses." />
+  <link rel="preload" as="image" href="images/hero/slide-1.webp" />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:title" content="Mural Prayagi Art Studio — Where Art Meets Beauty" />
+  <meta property="og:description" content="Live Painting • Wall Art • Art Classes • BFA Entrance Prep in Katra, Prayagraj." />
+  <meta property="og:image" content="images/brand/logo.png" />
+
+  <!-- Favicon (replace with favicon.io files placed in root) -->
+  <link rel="icon" type="image/png" href="images/brand/logo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN (v3 for quick config) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#061920',
+            deep: '#0A2530',
+            ocean: '#145666',
+            tealwash: '#1C7283',
+            gold: '#D4AF37',
+            goldlight: '#F1D37A',
+            ivory: '#F8F5EC',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-midnight text-ivory font-sans antialiased overflow-x-hidden">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-midnight/90 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <!-- Replace images/brand/logo.png with your transparent PNG/SVG logo -->
+        <img
+          src="images/brand/logo.png"
+          alt="Mural Prayagi Logo"
+          class="w-11 h-11 rounded-full object-contain border border-gold/60 bg-deep/80 p-0.5"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="hidden w-11 h-11 rounded-full border-2 border-gold items-center justify-center font-display font-bold text-goldlight bg-deep text-sm tracking-wider">MP</span>
+        <div class="leading-tight">
+          <div class="font-display font-semibold tracking-[0.18em] text-ivory text-sm sm:text-base">MURAL PRAYAGI</div>
+          <div class="text-[10px] tracking-[0.32em] text-gold uppercase">Art Studio</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-ivory/85">
+        <a href="#portfolio" class="hover:text-goldlight transition">Portfolio</a>
+        <a href="#team" class="hover:text-goldlight transition">Founders</a>
+        <a href="#academy" class="hover:text-goldlight transition">Classes &amp; BFA</a>
+        <a href="#contact" class="px-4 py-2 rounded-full border border-gold text-goldlight hover:bg-gold hover:text-midnight transition font-medium">
+          Get a Quote
+        </a>
+      </nav>
+
+      <button id="menuBtn" aria-label="Open menu" class="md:hidden text-goldlight p-2">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-deep border-b border-gold/25 px-5 py-4 space-y-3 text-sm">
+      <a href="#portfolio" class="block py-1.5 hover:text-goldlight">Portfolio</a>
+      <a href="#team" class="block py-1.5 hover:text-goldlight">Founders</a>
+      <a href="#academy" class="block py-1.5 hover:text-goldlight">Classes &amp; BFA</a>
+      <a href="#contact" class="block py-2 text-center rounded-full bg-gold text-midnight font-semibold">Book / Enquire</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO FULL-WIDTH SLIDESHOW ============ -->
+  <section id="heroCarousel" class="relative mt-20 w-full h-[58vh] sm:h-[70vh] lg:h-[78vh] overflow-hidden bg-midnight border-b border-gold/25 select-none" aria-label="Featured artwork slideshow">
+    <div id="heroSlides" class="relative w-full h-full"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-midnight via-midnight/60 to-transparent z-10"></div>
+    <div class="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 right-24 sm:right-36 z-20 max-w-2xl">
+      <span id="heroSlideTag" class="inline-block font-display text-[10px] sm:text-xs tracking-[0.25em] text-goldlight uppercase mb-1.5"></span>
+      <h2 id="heroSlideCaption" class="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold text-ivory leading-tight drop-shadow-lg transition-opacity duration-500"></h2>
+    </div>
+    <div class="absolute bottom-6 sm:bottom-10 right-5 sm:right-10 z-20 flex items-center gap-2">
+      <button id="heroPrev" type="button" aria-label="Previous slide" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-midnight/75 border border-gold/50 text-goldlight flex items-center justify-center hover:bg-gold hover:text-midnight transition backdrop-blur-sm"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="heroNext" type="button" aria-label="Next slide" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-midnight/75 border border-gold/50 text-goldlight flex items-center justify-center hover:bg-gold hover:text-midnight transition backdrop-blur-sm"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
+    <div id="heroDots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+  </section>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="top" class="hero-wash relative pt-16 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+    <!-- ============ HERO SIDE FLOATING ARTWORKS ============ -->
+    <div class="hidden lg:block pointer-events-none select-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      <figure class="hero-pop hero-pop-1 absolute top-28 left-8 xl:left-16 w-44 xl:w-52 aspect-[4/5] rounded-2xl overflow-hidden border border-gold/45 shadow-2xl bg-deep">
+        <img src="images/portfolio/cafe-1.jpeg" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0A2530/F1D37A?text=Cafe+Mural'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent"></div>
+      </figure>
+      <figure class="hero-pop hero-pop-2 absolute bottom-14 left-16 xl:left-32 w-36 xl:w-44 aspect-square rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-deep">
+        <img src="images/portfolio/south-dancer.jpeg " alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/0A2530/F1D37A?text=Live+Art'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent"></div>
+      </figure>
+      <figure class="hero-pop hero-pop-3 absolute top-28 right-8 xl:right-16 w-44 xl:w-52 aspect-[4/5] rounded-2xl overflow-hidden border border-gold/45 shadow-2xl bg-deep">
+        <img src="images/portfolio/gym-1.png" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0A2530/F1D37A?text=Gym+Mural'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent"></div>
+      </figure>
+      <figure class="hero-pop hero-pop-4 absolute bottom-14 right-16 xl:right-32 w-36 xl:w-44 aspect-square rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-deep">
+        <img src="images/portfolio/hotel-1.png" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/0A2530/F1D37A?text=Hotel+Art'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent"></div>
+      </figure>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-5 text-center relative z-10">
+      <p class="font-display text-xs sm:text-sm tracking-[0.28em] text-goldlight uppercase mb-4">
+        Live Painting &bull; Wall Art &bull; Art Classes
+      </p>
+
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.1em] text-ivory leading-tight">
+        MURAL PRAYAGI
+      </h1>
+
+      <div class="flex items-center justify-center gap-4 my-3">
+        <span class="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+        <span class="font-display text-xs sm:text-sm tracking-[0.35em] text-gold">ART STUDIO</span>
+        <span class="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <p class="font-script text-3xl sm:text-5xl gold-text my-4">
+        Where Art Meets Beauty
+      </p>
+
+      <p class="max-w-2xl mx-auto text-ivory/80 text-sm sm:text-base leading-relaxed mt-4 mb-10">
+        Bespoke commercial murals for cafes, gyms, and hotels across Prayagraj — alongside dedicated fine arts classes for all age groups and intensive BFA entrance preparation.
+      </p>
+
+      <!-- Dual-Path CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" data-prefill="Commercial Wall Painting / Mural" class="cta-gold w-full sm:w-auto px-7 py-3.5 rounded-full font-semibold text-sm text-midnight shadow-lg hover:scale-[1.02] transition flex items-center justify-center gap-2">
+          <i data-lucide="paintbrush" class="w-4 h-4"></i>
+          Book a Wall Art Consultation
+        </a>
+        <a href="#academy" class="w-full sm:w-auto px-7 py-3.5 rounded-full font-semibold text-sm border border-gold text-goldlight hover:bg-gold/10 transition flex items-center justify-center gap-2">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          Explore Art Classes &amp; BFA Prep
+        </a>
+      </div>
+
+      <!-- Proof Metrics -->
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-14 pt-8 border-t border-gold/25">
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold gold-text">15,000+</div>
+          <div class="text-xs text-ivory/70 mt-1">Sq. Ft. Painted</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold gold-text">50+</div>
+          <div class="text-xs text-ivory/70 mt-1">Commercial Spaces</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold gold-text">95%+</div>
+          <div class="text-xs text-ivory/70 mt-1">BFA Selection Record</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RUNNING BANNER (INFINITE MARQUEE) ============ -->
+  <div class="mt-14 pt-10 border-t border-gold/20">
+    <div class="text-center px-5 mb-6">
+      <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Completed Works</span>
+      <h3 class="font-display text-lg sm:text-2xl text-ivory mt-1">Across Cafes, Gyms, Hotels &amp; Live Events</h3>
+      <p class="text-xs text-ivory/60 mt-1">Hover or hold to pause &bull; Tap any piece to view details</p>
+    </div>
+
+    <div class="marquee-wrap relative w-full overflow-hidden py-2">
+      <!-- Soft edge fades matching bg-deep -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-deep to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-deep to-transparent z-10"></div>
+
+      <!-- Track populated & duplicated by script.js -->
+      <div id="marqueeTrack" class="marquee-track flex gap-4 w-max px-2"></div>
+    </div>
+  </div>
+  <!-- ============ FILTERABLE PORTFOLIO ============ -->
+  <section id="portfolio" class="py-20 bg-midnight">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Our Work</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold mt-2 text-ivory">Featured Portfolio</h2>
+        <p class="text-ivory/70 text-sm mt-2 max-w-xl mx-auto">Filter by space or project type to explore commercial commissions, live events, and student artwork.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div id="filterBar" class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">All</button>
+        <button data-filter="cafe" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">Cafes &amp; Restaurants</button>
+        <button data-filter="gym" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">Gyms &amp; Fitness</button>
+        <button data-filter="hotel" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">Hotels &amp; Hospitality</button>
+        <button data-filter="live" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">Live Painting</button>
+        <button data-filter="student" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/40 transition">Student &amp; BFA Works</button>
+      </div>
+
+      <!-- Grid rendered by script.js -->
+      <div id="portfolioGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============ TIME-LAPSE REEL SPOTLIGHT ============ -->
+  <section id="reels" class="py-20 bg-deep border-t border-gold/20">
+    <div class="max-w-5xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Watch Us Work</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold mt-2 text-ivory">From Bare Wall to Masterpiece</h2>
+        <p class="text-ivory/70 text-sm mt-2 max-w-xl mx-auto">Real time-lapse clips from our commercial sites and live painting sessions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+        <article class="reel-card card-glass rounded-2xl overflow-hidden relative aspect-[9/16] group border border-gold/35 shadow-xl">
+          <video class="reel-video w-full h-full object-cover" src="videos/reel-1.mp4" poster="images/portfolio/cafe-1.webp" autoplay loop muted playsinline preload="metadata" aria-label="Cafe mural time-lapse"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-midnight/30 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 bg-midnight/80 border border-gold/40 text-goldlight text-[10px] font-display tracking-[0.18em] uppercase px-2.5 py-1 rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-goldlight animate-pulse"></span>Time-Lapse</span>
+          <div class="absolute bottom-4 inset-x-4 flex items-end justify-between gap-2">
+            <div><p class="text-[10px] font-display tracking-[0.18em] text-gold uppercase">Cafe Mural</p><h3 class="text-sm font-semibold text-ivory leading-snug">4 Days in 10 Seconds</h3></div>
+            <button type="button" class="reel-toggle w-9 h-9 shrink-0 rounded-full bg-midnight/80 border border-gold/50 text-goldlight flex items-center justify-center hover:bg-gold hover:text-midnight transition" aria-label="Pause video"><i data-lucide="pause" class="w-4 h-4"></i></button>
+          </div>
+        </article>
+
+        <article class="reel-card card-glass rounded-2xl overflow-hidden relative aspect-[9/16] group border border-gold/35 shadow-xl">
+          <video class="reel-video w-full h-full object-cover" src="videos/reel-2.mp4" poster="images/portfolio/gym-1.webp" autoplay loop muted playsinline preload="metadata" aria-label="Gym mural time-lapse"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-midnight/30 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 bg-midnight/80 border border-gold/40 text-goldlight text-[10px] font-display tracking-[0.18em] uppercase px-2.5 py-1 rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-goldlight animate-pulse"></span>On Scaffolding</span>
+          <div class="absolute bottom-4 inset-x-4 flex items-end justify-between gap-2">
+            <div><p class="text-[10px] font-display tracking-[0.18em] text-gold uppercase">Gym &amp; Fitness</p><h3 class="text-sm font-semibold text-ivory leading-snug">Large-Scale Wall Art</h3></div>
+            <button type="button" class="reel-toggle w-9 h-9 shrink-0 rounded-full bg-midnight/80 border border-gold/50 text-goldlight flex items-center justify-center hover:bg-gold hover:text-midnight transition" aria-label="Pause video"><i data-lucide="pause" class="w-4 h-4"></i></button>
+          </div>
+        </article>
+
+        <article class="reel-card card-glass rounded-2xl overflow-hidden relative aspect-[9/16] group border border-gold/35 shadow-xl">
+          <video class="reel-video w-full h-full object-cover" src="videos/reel-3.mp4" poster="images/portfolio/live-1.webp" autoplay loop muted playsinline preload="metadata" aria-label="Live painting session"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-midnight/30 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 bg-midnight/80 border border-gold/40 text-goldlight text-[10px] font-display tracking-[0.18em] uppercase px-2.5 py-1 rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-goldlight animate-pulse"></span>Live Session</span>
+          <div class="absolute bottom-4 inset-x-4 flex items-end justify-between gap-2">
+            <div><p class="text-[10px] font-display tracking-[0.18em] text-gold uppercase">Live Painting</p><h3 class="text-sm font-semibold text-ivory leading-snug">Studio &amp; Event Highlights</h3></div>
+            <button type="button" class="reel-toggle w-9 h-9 shrink-0 rounded-full bg-midnight/80 border border-gold/50 text-goldlight flex items-center justify-center hover:bg-gold hover:text-midnight transition" aria-label="Pause video"><i data-lucide="pause" class="w-4 h-4"></i></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://instagram.com/mural_prayagi" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs sm:text-sm text-goldlight border border-gold/40 px-5 py-2.5 rounded-full hover:bg-gold hover:text-midnight transition"><i data-lucide="instagram" class="w-4 h-4"></i>Watch more reels on @mural_prayagi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS TIMELINE ============ -->
+  <section class="py-16 bg-deep border-y border-gold/20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Commercial Workflow</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-2 text-ivory">From Concept to Finished Wall</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="card-glass p-6 rounded-2xl">
+          <div class="font-display text-goldlight text-xl mb-2">01</div>
+          <h3 class="font-semibold text-ivory mb-1">Site Visit &amp; Brief</h3>
+          <p class="text-xs text-ivory/70 leading-relaxed">Wall measurements, lighting check, and theme discussion aligned with your brand.</p>
+        </div>
+        <div class="card-glass p-6 rounded-2xl">
+          <div class="font-display text-goldlight text-xl mb-2">02</div>
+          <h3 class="font-semibold text-ivory mb-1">Digital Mockup</h3>
+          <p class="text-xs text-ivory/70 leading-relaxed">Preview the artwork superimposed onto your actual wall photo before we paint.</p>
+        </div>
+        <div class="card-glass p-6 rounded-2xl">
+          <div class="font-display text-goldlight text-xl mb-2">03</div>
+          <h3 class="font-semibold text-ivory mb-1">On-Site Execution</h3>
+          <p class="text-xs text-ivory/70 leading-relaxed">Fast, clean painting by our studio crew using durable acrylic, texture, or spray mediums.</p>
+        </div>
+        <div class="card-glass p-6 rounded-2xl">
+          <div class="font-display text-goldlight text-xl mb-2">04</div>
+          <h3 class="font-semibold text-ivory mb-1">Protective Coat</h3>
+          <p class="text-xs text-ivory/70 leading-relaxed">UV and dust-resistant matte or satin varnish finish built for long-term commercial spaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUNDERS & TEAM ============ -->
+  <section id="team" class="py-20 bg-midnight">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12">
+        <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">The Faces Behind Mural Prayagi</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold mt-2 text-ivory">Co-Founders</h2>
+      </div>
+
+      <!-- 2 Co-Founders Spotlight -->
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+        <article class="card-glass rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+          <img
+            src="images/founders/founder-1.jpeg"
+            alt="Co-Founder 1 - Lead Muralist"
+            class="sm:w-48 h-64 sm:h-auto object-cover"
+            onerror="this.src='https://placehold.co/400x500/0A2530/F1D37A?text=Founder+1'"
+          />
+          <div class="p-6 flex flex-col justify-center">
+            <span class="text-[11px] font-display tracking-[0.2em] text-gold uppercase">Founder &amp; Creative Director</span>
+            <h3 class="font-display text-xl font-semibold text-ivory mt-1">Kartikey Nishad</h3>
+            <p class="text-xs text-ivory/75 mt-3 leading-relaxed">
+              Leads the creative vision, artistic direction, and execution of large-scale mural projects. Specializes in commissioned artworks, commercial murals, and customized artistic installations.
+            </p>
+            <p class="text-xs text-goldlight mt-3 font-medium">BFA / MFA &bull;Mural Concepts &bull; Creative Direction &bull; Project Execution</p>
+          </div>
+        </article>
+
+        <article class="card-glass rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+          <img
+            src="images/founders/founder-2.jpeg"
+            alt="Co-Founder 2 - Head Fine Arts Mentor"
+            class="sm:w-48 h-64 sm:h-auto object-cover"
+            onerror="this.src='https://placehold.co/400x500/0A2530/F1D37A?text=Founder+2'"
+          />
+          <div class="p-6 flex flex-col justify-center">
+            <span class="text-[11px] font-display tracking-[0.2em] text-gold uppercase">Co-Founder &amp; Head of Art Education</span>
+            <h3 class="font-display text-xl font-semibold text-ivory mt-1">Anushka Vishwakarma</h3>
+            <p class="text-xs text-ivory/75 mt-3 leading-relaxed">
+              Leads art education initiatives, painting workshops, and professional mentorship. Specializes in fine arts training, portfolio development, and creative skill enhancement.
+            </p>
+            <p class="text-xs text-goldlight mt-3 font-medium">BFA / MFA &bull; Fine Arts &bull; BFA Mentorship Art Mentorship &bull; Workshops &bull; Student Development</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Behind the Scenes Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
+        <img src="images/studio/bts-1.webp" alt="Studio painting session" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+1'" />
+        <img src="images/studio/bts-2.webp" alt="On-site scaffolding mural work" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+2'" />
+        <img src="images/studio/bts-3.webp" alt="Color mixing palette" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+3'" />
+        <img src="images/studio/bts-4.webp" alt="BFA classroom critique" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+4'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ART CLASSES & BFA CRASH COURSE ============ -->
+  <section id="academy" class="py-20 bg-deep border-y border-gold/20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center mb-12">
+        <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Studio Academy</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold mt-2 text-ivory">Art Classes &amp; BFA Crash Course</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- All Age Classes -->
+        <div class="card-glass p-8 rounded-2xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-display tracking-[0.2em] text-gold uppercase">All Age Groups</span>
+            <h3 class="font-display text-2xl text-ivory mt-2">Hobby &amp; Foundation Classes</h3>
+            <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+              Structured weekend and weekday batches for kids, teens, and adults learning sketching, shading, acrylics, watercolors, and canvas painting from scratch.
+            </p>
+            <ul class="mt-5 space-y-2 text-sm text-ivory/85">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> Pencil sketching, charcoal &amp; portraiture</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> Watercolor, acrylic &amp; textured canvas art</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> Small batches with individual mentor feedback</li>
+            </ul>
+          </div>
+          <a href="#contact" data-prefill="Regular Art Classes (Kids / Adults)" class="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-gold text-goldlight hover:bg-gold hover:text-midnight transition text-sm font-semibold">
+            Book a Free Trial Class
+          </a>
+        </div>
+
+        <!-- BFA Crash Course -->
+        <div class="p-8 rounded-2xl border-2 border-gold bg-gradient-to-br from-ocean/40 to-midnight flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <span class="inline-block text-[11px] font-semibold bg-gold text-midnight px-3 py-0.5 rounded-full uppercase tracking-wider">Most Popular</span>
+            <h3 class="font-display text-2xl text-ivory mt-3">BFA Entrance Crash Course</h3>
+            <p class="text-sm text-ivory/80 mt-3 leading-relaxed">
+              Focused preparation for 11th, 12th, and drop-year students targeting top fine arts universities including AU, BHU, Jamia, Sir J.J. School of Art, and Lucknow University.
+            </p>
+            <ul class="mt-5 space-y-2 text-sm text-ivory/90">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> Live Still Life, Memory Drawing &amp; Composition</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> Color theory, timed mock tests &amp; theory notes</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-goldlight"></i> One-on-one portfolio review &amp; guidance</li>
+            </ul>
+          </div>
+          <a href="#contact" data-prefill="BFA Entrance Crash Course" class="cta-gold mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-midnight text-sm font-semibold hover:scale-[1.01] transition">
+            Enquire for BFA Batch &amp; Syllabus
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT & SMART WHATSAPP FORM ============ -->
+  <section id="contact" class="py-20 bg-midnight hero-wash">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex items-center justify-center gap-4 mb-3">
+        <span class="h-px w-12 bg-gold/60"></span>
+        <span class="font-display text-xs sm:text-sm tracking-[0.28em] text-goldlight uppercase">Contact Us At</span>
+        <span class="h-px w-12 bg-gold/60"></span>
+      </div>
+      <h2 class="font-display text-2xl sm:text-4xl text-center font-semibold text-ivory mb-12">Start Your Project or Class</h2>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <!-- Studio Info Card (matching back of visiting card) -->
+        <div class="card-glass p-7 sm:p-8 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3 pb-4 border-b border-gold/25">
+            <img src="images/brand/logo.png" alt="Mural Prayagi Emblem" class="w-12 h-12 rounded-full border border-gold/60 object-contain p-0.5" onerror="this.style.display='none'" />
+            <div>
+              <div class="font-display text-lg tracking-[0.15em] text-ivory">MURAL PRAYAGI</div>
+              <div class="text-[11px] tracking-[0.3em] text-gold uppercase">Art Studio</div>
+            </div>
+          </div>
+
+          <a href="https://instagram.com/mural_prayagi" target="_blank" rel="noopener" class="flex items-center gap-3.5 text-sm text-ivory/90 hover:text-goldlight transition">
+            <span class="w-9 h-9 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-goldlight">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </span>
+            <span>@mural_prayagi</span>
+          </a>
+
+          <div class="flex items-center gap-3.5 text-sm text-ivory/90">
+            <span class="w-9 h-9 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-goldlight"><i data-lucide="phone" class="w-4 h-4"></i></span>
+            <div>
+              <a href="tel:+917523873059" class="hover:text-goldlight">+91 7523873059</a>,
+              <a href="tel:+917084336910" class="hover:text-goldlight">+91 7084336910</a>
+            </div>
+          </div>
+
+          <a href="mailto:muralprayagi@gmail.com" class="flex items-center gap-3.5 text-sm text-ivory/90 hover:text-goldlight transition">
+            <span class="w-9 h-9 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-goldlight"><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <span>muralprayagi@gmail.com</span>
+          </a>
+
+          <div class="flex items-start gap-3.5 text-sm text-ivory/90">
+            <span class="w-9 h-9 shrink-0 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-goldlight"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            <span>Jahaj Chauraha, Beside Yamaha Service Centre, Katra, Prayagraj</span>
+          </div>
+
+          <!-- Google Maps Embed -->
+          <div class="rounded-xl overflow-hidden border border-gold/30 h-48 mt-4">
+            <iframe
+              title="Mural Prayagi Art Studio Location"
+              src="https://www.google.com/maps?q=Mural+Prayagi+Art+Studio,+Katra,+Prayagraj,+Uttar+Pradesh&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Smart WhatsApp Inquiry Form -->
+        <form id="inquiryForm" class="card-glass p-7 sm:p-8 rounded-2xl space-y-4">
+          <h3 class="font-display text-xl text-ivory mb-1">Instant WhatsApp Inquiry</h3>
+          <p class="text-xs text-ivory/70 mb-3">Select your requirement and send a pre-filled message directly to our studio.</p>
+
+          <div>
+            <label for="inqName" class="block text-xs text-goldlight mb-1">Your Name</label>
+            <input id="inqName" type="text" required placeholder="e.g. Rahul Verma" class="w-full px-4 py-2.5 rounded-xl bg-midnight/90 border border-gold/35 text-sm text-ivory focus:outline-none focus:border-goldlight" />
+          </div>
+
+          <div>
+            <label for="inqType" class="block text-xs text-goldlight mb-1">What are you looking for?</label>
+            <select id="inqType" class="w-full px-4 py-2.5 rounded-xl bg-midnight/90 border border-gold/35 text-sm text-ivory focus:outline-none focus:border-goldlight">
+              <option value="Commercial Wall Painting / Mural">Commercial Wall Painting / Mural</option>
+              <option value="Live Painting Event">Live Painting Event</option>
+              <option value="Regular Art Classes (Kids / Adults)">Regular Art Classes (Kids / Adults)</option>
+              <option value="BFA Entrance Crash Course">BFA Entrance Crash Course</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Extra Field -->
+          <div id="dynamicFieldWrap">
+            <label id="dynamicLabel" for="dynamicInput" class="block text-xs text-goldlight mb-1">Business Type &amp; Approx. Wall Size (sq. ft.)</label>
+            <input id="dynamicInput" type="text" placeholder="e.g. Cafe, ~250 sq. ft." class="w-full px-4 py-2.5 rounded-xl bg-midnight/90 border border-gold/35 text-sm text-ivory focus:outline-none focus:border-goldlight" />
+          </div>
+
+          <div>
+            <label for="inqNotes" class="block text-xs text-goldlight mb-1">Additional Details (optional)</label>
+            <textarea id="inqNotes" rows="3" placeholder="Location, timeline, or any specific theme..." class="w-full px-4 py-2.5 rounded-xl bg-midnight/90 border border-gold/35 text-sm text-ivory focus:outline-none focus:border-goldlight"></textarea>
+          </div>
+
+          <button type="submit" class="cta-gold w-full py-3.5 rounded-full text-midnight font-semibold text-sm flex items-center justify-center gap-2 hover:scale-[1.01] transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Send Inquiry on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-midnight border-t border-gold/25 py-8 text-center">
+    <p class="font-script text-2xl gold-text">Murals &bull; Custom Paintings &bull; Workshops</p>
+    <p class="text-xs text-ivory/60 mt-2">&copy; <span id="year"></span> Mural Prayagi Art Studio, Katra, Prayagraj. All rights reserved.</p>
+  </footer>
+
+  <!-- ============ LIGHTBOX MODAL ============ -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden bg-midnight/95 backdrop-blur-sm p-4 sm:p-6 items-center justify-center">
+    <div class="max-w-3xl w-full bg-deep border border-gold/50 rounded-2xl overflow-hidden relative shadow-2xl">
+      
+      <!-- Close Button Only -->
+      <button id="closeLightbox" aria-label="Close preview" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-midnight/85 text-goldlight border border-gold/40 flex items-center justify-center hover:bg-gold hover:text-midnight transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Image Stage -->
+      <div id="lbStage" class="relative bg-midnight select-none">
+        <img id="lbImg" src="" alt="" class="w-full max-h-[60vh] object-cover" />
+      </div>
+
+      <!-- Details & Direct WhatsApp CTA -->
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-gold/20">
+        <div>
+          <span id="lbCat" class="text-[11px] font-display tracking-[0.2em] text-gold uppercase"></span>
+          <h4 id="lbTitle" class="font-display text-lg text-ivory mt-0.5"></h4>
+          <span id="lbMeta" class="inline-block text-xs text-ivory/70 mt-1"></span>
+        </div>
+
+        <a
+          id="lbWhatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="cta-gold shrink-0 px-5 py-2.5 rounded-full text-midnight font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:scale-[1.02] transition"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Enquire Similar Style
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+  <a
+    href="https://wa.me/917523873059?text=Hi%20Mural%20Prayagi%20Art%20Studio!%20I'd%20like%20to%20enquire%20about%20wall%20art%20/%20classes."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 transition"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
