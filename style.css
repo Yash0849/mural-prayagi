@@ -220,3 +220,58 @@ body::before {
     transform: rotate(var(--tilt));
   }
 }
+
+/* ============ CLIENT LOGO SLIDER ============ */
+.clients-marquee {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.clients-marquee-track,
+.clients-marquee-group {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.clients-marquee-track {
+  animation: clientsMarquee 36s linear infinite;
+}
+
+.clients-marquee-group {
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.clients-marquee-group img {
+  display: block;
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transition: transform 250ms ease;
+}
+
+.clients-marquee-group img:hover {
+  transform: scale(1.06);
+}
+
+.clients-marquee:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes clientsMarquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .clients-marquee-group { gap: 2rem; padding-right: 2rem; }
+  .clients-marquee-group img { width: 120px; height: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee { overflow-x: auto; }
+  .clients-marquee-track { animation: none; }
+}

@@ -95,7 +95,7 @@
   </header>
 
   <!-- ============ HERO FULL-WIDTH SLIDESHOW ============ -->
-  <section id="heroCarousel" class="relative mt-20 w-full h-[58vh] sm:h-[70vh] lg:h-[78vh] overflow-hidden bg-midnight border-b border-gold/25 select-none" aria-label="Featured artwork slideshow">
+  <section id="heroCarousel" class="relative mt-20 w-full h-[42vh] min-h-[320px] sm:h-[70vh] sm:min-h-0 lg:h-[78vh] overflow-hidden bg-midnight border-b border-gold/25 select-none" aria-label="Featured artwork slideshow">
     <div id="heroSlides" class="relative w-full h-full"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-midnight via-midnight/60 to-transparent z-10"></div>
     <div class="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 right-24 sm:right-36 z-20 max-w-2xl">
@@ -349,12 +349,35 @@
         </article>
       </div>
 
-      <!-- Behind the Scenes Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
-        <img src="images/studio/bts-1.webp" alt="Studio painting session" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+1'" />
-        <img src="images/studio/bts-2.webp" alt="On-site scaffolding mural work" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+2'" />
-        <img src="images/studio/bts-3.webp" alt="Color mixing palette" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+3'" />
-        <img src="images/studio/bts-4.webp" alt="BFA classroom critique" class="h-36 w-full object-cover rounded-xl border border-gold/25" onerror="this.src='https://placehold.co/400x260/0A2530/D4AF37?text=BTS+4'" />
+      <!-- Our Clients Strip -->
+      <div class="mt-14 pt-12 border-t border-gold/20">
+        <div class="text-center mb-8">
+          <span class="text-gold text-xs font-display tracking-[0.25em] uppercase">Trusted By</span>
+          <h3 class="font-display text-xl sm:text-3xl font-semibold text-ivory mt-1">Our Clients</h3>
+        </div>
+
+        <div class="clients-marquee" aria-label="Client logos">
+          <div class="clients-marquee-track">
+            <div class="clients-marquee-group">
+              <img src="images/clients/client-1.jpeg" alt="Client 1" />
+              <img src="images/clients/client-2.jpeg" alt="Client 2" />
+              <img src="images/clients/client-3.jpeg" alt="Client 3" />
+              <img src="images/clients/client-4.jpeg" alt="Client 4" />
+              <img src="images/clients/client-5.png" alt="Client 5" />
+              <img src="images/clients/client-6.jpeg" alt="Client 6" />
+              <img src="images/clients/client-7.png" alt="Client 7" />
+            </div>
+            <div class="clients-marquee-group" aria-hidden="true">
+              <img src="images/clients/client-1.jpeg" alt="" />
+              <img src="images/clients/client-2.jpeg" alt="" />
+              <img src="images/clients/client-3.jpeg" alt="" />
+              <img src="images/clients/client-4.jpeg" alt="" />
+              <img src="images/clients/client-5.png" alt="" />
+              <img src="images/clients/client-6.jpeg" alt="" />
+              <img src="images/clients/client-7.png" alt="" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
